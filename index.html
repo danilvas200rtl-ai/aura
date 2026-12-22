@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b28">
+<title>Аура Сити — сервис для гостей</title>
+<style>
+:root{--ink:#172b28;--green:#294b43;--gold:#c7a66a;--cream:#f6f3ed;--muted:#707873;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#142622,#31564c);color:white;padding:28px 20px 34px;border-radius:0 0 28px 28px}
+.wrap{max-width:980px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{letter-spacing:.18em;font-size:13px;font-weight:700}.lang button{border:1px solid #ffffff66;background:transparent;color:white;border-radius:20px;padding:7px 12px}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.08;margin:42px 0 12px;max-width:650px}
+.lead{color:#e2e8e3;max-width:570px;margin:0 0 24px}.pill{display:inline-block;border:1px solid #c7a66a88;color:#f0d7a8;border-radius:30px;padding:7px 13px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+main{padding:26px 18px 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:8px 0 18px}.intro h2{margin:0;font-size:25px}.intro p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border:1px solid #e8e4dc;border-radius:18px;padding:18px;display:flex;flex-direction:column;min-height:210px;box-shadow:0 5px 18px #172b2808}
+.emoji{font-size:28px;margin-bottom:12px}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0 0 16px;color:var(--muted);font-size:14px;flex:1}
+.card button,.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:650;cursor:pointer}.card button:hover,.primary:hover{background:#1b3932}
+.note{font-size:12px;color:var(--muted);margin:15px 2px 0}
+.panel{background:white;border-radius:20px;padding:22px;margin-top:28px;border:1px solid #e8e4dc}.panel h2{margin:0 0 6px}.panel>p{color:var(--muted);font-size:14px;margin:0 0 18px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #dcded8;border-radius:10px;padding:12px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:88px;resize:vertical}.full{grid-column:1/-1}.check{display:flex;gap:9px;align-items:flex-start;font-weight:400}.check input{width:auto;margin-top:5px}
+.status{display:none;margin-top:14px;background:#edf5ef;border:1px solid #c9dfce;padding:13px;border-radius:10px;font-size:14px}
+footer{text-align:center;padding:25px 18px 35px;color:var(--muted);font-size:13px}
+a{color:inherit}.contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.contact a{border:1px solid #d9ddd7;border-radius:12px;padding:10px 14px;text-decoration:none;font-size:14px}
+@media(max-width:600px){form{grid-template-columns:1fr}.full{grid-column:auto}.intro{display:block}.intro p{max-width:500px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand">АУРА СИТИ <span style="color:#c7a66a">|</span> ПЕРМЬ</div><div class="lang"><button type="button" onclick="toggleLang()">RU / EN</button></div></div>
+ <span class="pill">Сервис для гостей</span>
+ <h1 id="heroTitle">Ваш комфорт —<br>в нескольких касаниях</h1>
+ <p class="lead" id="heroLead">Закажите дополнительные услуги отеля онлайн. Выберите то, что сделает ваше пребывание ещё приятнее, — мы передадим заявку сотрудникам.</p>
+</div></header>
+<main class="wrap">
+ <section>
+  <div class="intro"><div><h2 id="servicesTitle">Услуги отеля</h2><p id="servicesSub">Выберите услугу, чтобы добавить её в заявку.</p></div></div>
+  <div class="grid" id="serviceGrid">
+   <article class="card"><div class="emoji">🚘</div><h3>Трансфер</h3><p>Поездка в аэропорт, на вокзал или по городу. Укажите маршрут и желаемое время.</p><button onclick="choose('Трансфер')">Заказать услугу</button></article>
+   <article class="card"><div class="emoji">🌷</div><h3>Цветы и сюрпризы</h3><p>Поможем подготовить приятный сюрприз к вашему приезду или особому событию.</p><button onclick="choose('Цветы и сюрпризы')">Заказать услугу</button></article>
+   <article class="card"><div class="emoji">👔</div><h3>Стирка и глажка</h3><p>Уточните, что необходимо привести в порядок, и удобное время.</p><button onclick="choose('Стирка и глажка')">Заказать услугу</button></article>
+   <article class="card"><div class="emoji">👞</div><h3>Чистка обуви</h3><p>Оставьте заявку на уход за обувью — администратор уточнит детали.</p><button onclick="choose('Чистка обуви')">Заказать услугу</button></article>
+   <article class="card"><div class="emoji">🔋</div><h3>Аренда power bank</h3><p>Нужен дополнительный заряд в течение дня? Оставьте заявку.</p><button onclick="choose('Аренда power bank')">Заказать услугу</button></article>
+   <article class="card"><div class="emoji">⚡</div><h3>Зарядка электромобиля</h3><p>Уточните доступность зарядки и условия использования.</p><button onclick="choose('Зарядка электромобиля')">Заказать услугу</button></article>
+   <article class="card"><div class="emoji">🛎️</div><h3>Дополнительные пожелания</h3><p>Есть вопрос или нужна помощь? Опишите запрос в форме ниже.</p><button onclick="choose('Дополнительные пожелания')">Оставить запрос</button></article>
+  </div>
+  <p class="note">Состав услуг, доступность и стоимость подтверждаются сотрудником отеля при обработке заявки.</p>
+ </section>
+ <section class="panel" id="order">
+  <h2 id="formTitle">Оформить заявку</h2><p id="formSub">Заполните форму — сотрудник отеля свяжется с вами для подтверждения заказа.</p>
+  <form id="orderForm">
+   <div><label for="room">Номер комнаты *</label><input id="room" name="room" required placeholder="Например, 305"></div>
+   <div><label for="guest">Ваше имя</label><input id="guest" name="guest" placeholder="Как к вам обращаться"></div>
+   <div><label for="service">Услуга *</label><select id="service" name="service" required><option value="">Выберите услугу</option><option>Трансфер</option><option>Цветы и сюрпризы</option><option>Стирка и глажка</option><option>Чистка обуви</option><option>Аренда power bank</option><option>Зарядка электромобиля</option><option>Дополнительные пожелания</option></select></div>
+   <div><label for="time">Желаемое время</label><input id="time" name="time" placeholder="Например, сегодня в 18:00"></div>
+   <div class="full"><label for="details">Комментарий к заказу</label><textarea id="details" name="details" placeholder="Маршрут, количество вещей или другие детали"></textarea></div>
+   <div class="full"><label class="check"><input type="checkbox" required><span>Согласен(на) на обработку указанных данных для ответа на заявку.</span></label></div>
+   <div class="full"><button class="primary" type="submit">Отправить заявку</button></div>
+  </form>
+  <div class="status" id="status" role="status"></div>
+  <div class="contact"><a href="#order">Оставить заявку</a><a href="tel:" onclick="return false" title="Добавьте телефон отеля при публикации">Связаться с ресепшеном — добавьте телефон</a></div>
+ </section>
+</main>
+<footer>АУРА СИТИ · ПЕРМЬ<br>Желаем приятного пребывания!</footer>
+<script>
+function choose(name){document.getElementById('service').value=name;document.getElementById('order').scrollIntoView({behavior:'smooth'});document.getElementById('room').focus({preventScroll:true})}
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const f=new FormData(this);
+ const order={room:f.get('room'),guest:f.get('guest'),service:f.get('service'),time:f.get('time'),details:f.get('details'),created:new Date().toISOString()};
+ // Demo mode: no external delivery until hotel CRM/email/messenger integration is configured.
+ const status=document.getElementById('status');
+ status.style.display='block';
+ status.innerHTML='<strong>Заявка сформирована.</strong><br>Это демонстрационный режим: данные пока не отправляются сотрудникам отеля. Для запуска подключите форму к рабочей почте, CRM или мессенджеру.';
+ console.log('Demo order:',order);
+});
+let english=false;
+function toggleLang(){
+ english=!english;
+ document.documentElement.lang=english?'en':'ru';
+ document.getElementById('heroTitle').innerHTML=english?'Your comfort,<br>just a few taps away':'Ваш комфорт —<br>в нескольких касаниях';
+ document.getElementById('heroLead').textContent=english?'Order hotel services online. Choose what will make your stay even more enjoyable — our team will receive your request.':'Закажите дополнительные услуги отеля онлайн. Выберите то, что сделает ваше пребывание ещё приятнее, — мы передадим заявку сотрудникам.';
+ document.getElementById('servicesTitle').textContent=english?'Hotel services':'Услуги отеля';
+ document.getElementById('servicesSub').textContent=english?'Choose a service to add it to your request.':'Выберите услугу, чтобы добавить её в заявку.';
+ document.getElementById('formTitle').textContent=english?'Make a request':'Оформить заявку';
+ document.getElementById('formSub').textContent=english?'Fill in the form — hotel staff will contact you to confirm.':'Заполните форму — сотрудник отеля свяжется с вами для подтверждения заказа.';
+}
+</script>
+</body></html>
